@@ -32,8 +32,8 @@ se preferir, dá para trocar direto no `index.html` — mas mudar só o `script.
   Não publique com o texto placeholder.
 - **Capa do e-book** — hoje há um mockup feito em CSS. Tendo o arquivo, salve em
   `assets/capa-ebook.png` e troque o bloco `.book-mock` pela `<img>` indicada no comentário do HTML.
-- **URL final** — `<link rel="canonical">` e `og:url` estão com `https://exemplo.com.br/`.
 - **`assets/og-image.jpg`** — imagem 1200×630 para compartilhamento em redes sociais.
+  Enquanto ela não existir, o link compartilhado no WhatsApp/Instagram aparece sem miniatura.
 
 ## Tráfego pago
 
@@ -45,7 +45,23 @@ O rodapé já traz o aviso de não-afiliação a Facebook/Instagram exigido em a
 
 ## Publicar
 
-É um site estático: sobe direto em Netlify, Vercel, Cloudflare Pages, GitHub Pages
-ou qualquer hospedagem comum. Não há build.
+Site estático, sem build. Está hospedado no **GitHub Pages**:
 
-Para ver localmente, abra o `index.html` no navegador (ou rode `npx serve .`).
+**https://gladistory.github.io/cuidados-recem-nascido/**
+
+Para ativar (uma vez só): *Settings → Pages → Build and deployment →
+Source: **Deploy from a branch** → Branch: `main` / `(root)` → Save*.
+Depois disso, todo `git push` para `main` republica a página em ~1 minuto.
+
+O arquivo `.nojekyll` desliga o processamento Jekyll — não é necessário aqui,
+mas evita surpresas se um dia entrar uma pasta começando com `_`.
+
+### Domínio próprio
+
+Quando tiver domínio, aponte o DNS para o GitHub Pages, configure em *Settings → Pages
+→ Custom domain* e atualize as três URLs no `<head>` do [index.html](index.html)
+(`canonical`, `og:url` e `og:image`).
+
+### Localmente
+
+Abra o `index.html` no navegador, ou rode `npx serve .` para ter um servidor local.
