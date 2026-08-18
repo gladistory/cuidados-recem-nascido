@@ -8,16 +8,16 @@
    --------------------------------------------------------- */
 
 /** Link de checkout da Kiwify. Todos os botões de compra usam este valor. */
-const KIWIFY_CHECKOUT_URL = "[LINK_CHECKOUT_KIWIFY]";
+const KIWIFY_CHECKOUT_URL = "https://pay.kiwify.com.br/M22Tfao";
 
 /** Preço exibido na página (texto livre, ex.: "R$ 27,90"). */
-const PRECO = "R$ [PREÇO]";
+const PRECO = "R$ 57,90";
 
 /** Prazo da garantia, só o número (ex.: "7"). */
-const DIAS_GARANTIA = "[Nº]";
+const DIAS_GARANTIA = "7";
 
 /** Contato de suporte exibido no FAQ e no rodapé (e-mail ou WhatsApp). */
-const CONTATO_SUPORTE = "[E-MAIL OU WHATSAPP DE SUPORTE]";
+const CONTATO_SUPORTE = "mngp.ent@gmail.com";
 
 /** Link do contato de suporte. Ex.: "mailto:contato@seudominio.com.br"
  *  ou "https://wa.me/5511999999999". Deixe vazio para não virar link. */
