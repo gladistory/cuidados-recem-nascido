@@ -26,10 +26,34 @@ Todos ficam no **topo de [js/script.js](js/script.js)**:
 Os mesmos textos estão escritos no HTML como fallback (`[PREÇO]`, `[Nº]`…), então,
 se preferir, dá para trocar direto no `index.html` — mas mudar só o `script.js` já resolve.
 
+## Depoimentos em vídeo
+
+O carrossel fica em `#depoimentos`, antes dos cards de texto. Os vídeos ficam em `vid/`.
+
+**Para acrescentar outro vídeo:** copie o bloco `<li class="reel">` inteiro no
+[index.html](index.html), troque o arquivo no `<source>` e o nome no `.reel-who`.
+As setas e os pontinhos aparecem sozinhos a partir do segundo vídeo.
+
+O player começa **mudo** — é exigência dos navegadores para poder tocar sozinho.
+O botão de som no canto superior direito ativa o áudio, e só um vídeo toca com som por vez.
+
+**Formato recomendado:** vertical (9:16 ou parecido), MP4 com H.264 + AAC.
+O `depoimento-01.mp4` atual é 480×736, 53s, 9 MB.
+Vale manter cada arquivo abaixo de ~10 MB para não pesar no celular — se precisar
+comprimir, o `ffmpeg` resolve:
+
+```
+ffmpeg -i entrada.mp4 -vcodec libx264 -crf 28 -preset slow -movflags +faststart -acodec aac -b:a 96k saida.mp4
+```
+
+O `-movflags +faststart` é o que faz o vídeo começar a tocar sem baixar tudo antes.
+Se quiser uma capa fixa no lugar do primeiro quadro, gere um JPG e adicione
+`poster="vid/capa-01.jpg"` na tag `<video>`.
+
 ## Falta preencher no HTML
 
-- **Depoimentos** — os 3 cards em `#depoimentos` estão marcados `[DEPOIMENTO — SUBSTITUIR]`.
-  Não publique com o texto placeholder.
+- **Depoimentos** — o nome sob o vídeo e os 3 cards de texto estão marcados
+  `[NOME — SUBSTITUIR]` / `[DEPOIMENTO — SUBSTITUIR]`. Não publique com o placeholder.
 - **Capa do e-book** — hoje há um mockup feito em CSS. Tendo o arquivo, salve em
   `assets/capa-ebook.png` e troque o bloco `.book-mock` pela `<img>` indicada no comentário do HTML.
 - **`assets/og-image.jpg`** — imagem 1200×630 para compartilhamento em redes sociais.

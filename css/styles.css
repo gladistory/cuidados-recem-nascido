@@ -336,6 +336,155 @@ a{ color:var(--argila-esc); }
 .box-example{ background:var(--noturno-claro); border-left-color:var(--noturno); }
 .box-example .box-title{ color:var(--noturno); }
 
+/* ---------- Depoimentos: carrossel de vídeo (player estilo Instagram) ---------- */
+.reels{
+  --reel-w: min(300px, 76vw);
+  position:relative;
+  margin-bottom:24px;
+}
+
+.reels-track{
+  list-style:none; margin:0;
+  display:flex; gap:16px;
+  padding-block:14px 44px;   /* espaço para a sombra não ser cortada pelo overflow */
+  margin-block:-10px -26px;
+  padding-inline:max(0px, calc((100% - var(--reel-w)) / 2));
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.reels-track::-webkit-scrollbar{ display:none; }
+
+.reel{ flex:0 0 auto; width:var(--reel-w); scroll-snap-align:center; }
+
+/* Moldura: cantos contínuos (squircle) com fallback para border-radius comum */
+.reel-frame{
+  position:relative; overflow:hidden;
+  aspect-ratio:480 / 736;
+  border-radius:26px;
+  corner-shape:squircle;
+  background:#17140F;
+  box-shadow:0 2px 6px rgba(46,42,37,.08), 0 20px 44px rgba(46,42,37,.20);
+  isolation:isolate;
+}
+.reel video{
+  width:100%; height:100%; display:block;
+  object-fit:cover; background:#17140F;
+}
+
+/* Superfície de toque: play/pause em qualquer ponto do vídeo */
+.reel-surface{
+  position:absolute; inset:0; z-index:2;
+  display:grid; place-items:center;
+  padding:0; border:0; background:transparent; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.reel-play{
+  width:66px; height:66px; border-radius:50%;
+  display:grid; place-items:center; color:#fff;
+  background:rgba(23,20,15,.42);
+  -webkit-backdrop-filter:blur(12px) saturate(1.3);
+  backdrop-filter:blur(12px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.24);
+  box-shadow:0 6px 20px rgba(0,0,0,.25);
+  transition:opacity .28s ease, transform .28s ease;
+}
+.reel-play svg{ width:26px; height:26px; fill:currentColor; stroke:none; margin-left:4px; }
+.reel.is-playing .reel-play{ opacity:0; transform:scale(.82); }
+
+/* Botão de som — pílula de vidro, canto superior direito */
+.reel-sound{
+  position:absolute; top:12px; right:12px; z-index:3;
+  width:38px; height:38px; border-radius:50%;
+  display:grid; place-items:center; color:#fff; cursor:pointer; padding:0;
+  background:rgba(23,20,15,.42);
+  -webkit-backdrop-filter:blur(12px) saturate(1.3);
+  backdrop-filter:blur(12px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.24);
+  transition:background-color .2s ease;
+}
+.reel-sound:hover{ background:rgba(23,20,15,.62); }
+.reel-sound svg{
+  grid-area:1 / 1; width:19px; height:19px;
+  fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;
+}
+.reel-sound .ico-on{ display:none; }
+.reel.is-unmuted .reel-sound .ico-on{ display:block; }
+.reel.is-unmuted .reel-sound .ico-off{ display:none; }
+
+/* Aviso de som — some sozinho depois de alguns segundos */
+.reel-hint{
+  position:absolute; z-index:3; left:50%; bottom:78px; transform:translateX(-50%);
+  white-space:nowrap; color:#fff;
+  font-family:var(--f-ui); font-weight:500; font-size:.72rem;
+  background:rgba(23,20,15,.5);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.2);
+  padding:7px 15px; border-radius:999px;
+  opacity:0; pointer-events:none; transition:opacity .35s ease;
+}
+.reel.is-playing.is-muted .reel-hint{ opacity:1; }
+.reel.is-hint-done .reel-hint{ opacity:0; }
+
+/* Rodapé com scrim e identificação */
+.reel-foot{
+  position:absolute; left:0; right:0; bottom:0; z-index:3;
+  padding:40px 16px 20px; pointer-events:none;
+  background:linear-gradient(to top, rgba(23,20,15,.82), rgba(23,20,15,.35) 45%, rgba(23,20,15,0));
+}
+.reel-who{
+  margin:0; display:flex; flex-direction:column; color:#fff;
+  font-family:var(--f-ui); font-size:.86rem; line-height:1.35;
+  text-shadow:0 1px 10px rgba(0,0,0,.45);
+}
+.reel-who strong{ color:#fff; font-weight:600; }
+.reel-who span{ font-weight:500; font-size:.76rem; opacity:.82; }
+
+/* Barra de progresso — clicável para avançar */
+.reel-progress{
+  position:absolute; left:12px; right:12px; bottom:9px; z-index:4;
+  height:16px; display:flex; align-items:center; cursor:pointer;
+}
+.reel-progress::before{
+  content:""; position:absolute; left:0; right:0; height:3px;
+  border-radius:999px; background:rgba(255,255,255,.32);
+}
+.reel-bar{
+  position:relative; width:0%; height:3px;
+  border-radius:999px; background:#fff;
+  transition:width .2s linear;
+}
+
+/* Setas (desktop) e pontinhos — só aparecem com 2+ vídeos */
+.reels-nav{
+  position:absolute; top:calc(50% - 14px); z-index:5;
+  transform:translateY(-50%);
+  width:44px; height:44px; border-radius:50%;
+  display:none; place-items:center; cursor:pointer; padding:0;
+  background:var(--papel); color:var(--tinta);
+  border:1px solid var(--linha); box-shadow:var(--shadow);
+  transition:background-color .2s ease, opacity .2s ease;
+}
+.reels-nav:hover{ background:var(--salvia-clara); }
+.reels-nav svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.reels-prev{ left:calc(50% - var(--reel-w) / 2 - 56px); }
+.reels-next{ right:calc(50% - var(--reel-w) / 2 - 56px); }
+.reels-next svg{ transform:rotate(180deg); }
+.reels-nav[disabled]{ opacity:.3; cursor:default; }
+
+.reels-dots{ list-style:none; display:none; justify-content:center; gap:7px; margin:18px 0 0; padding:0; }
+.reels.has-many .reels-dots{ display:flex; }
+.reels-dots button{
+  display:block; width:7px; height:7px; padding:0; border:0; cursor:pointer;
+  border-radius:999px; background:var(--linha);
+  transition:width .25s ease, background-color .25s ease;
+}
+.reels-dots button[aria-current="true"]{ width:22px; background:var(--salvia-esc); }
+
+.depo-texto{ margin-top:0; }
+
 /* ---------- Depoimentos ---------- */
 .testimonial{ display:flex; flex-direction:column; gap:12px; }
 .stars{ color:var(--ambar); font-size:1rem; letter-spacing:.12em; margin:0; }
@@ -458,6 +607,8 @@ a{ color:var(--argila-esc); }
   .hero-art{ order:2; }
   .cards{ grid-template-columns:repeat(3,1fr); gap:20px; }
   .cards-3{ grid-template-columns:repeat(3,1fr); }
+  .reels.has-many .reels-nav{ display:grid; }
+  .reels{ --reel-w:320px; }
   .toc{ grid-template-columns:repeat(2,1fr); }
   .book-mock{ width:340px; }
   .wave{ height:44px; margin-top:60px; }
