@@ -339,6 +339,7 @@ a{ color:var(--argila-esc); }
 /* ---------- Depoimentos: carrossel de vídeo (player estilo Instagram) ---------- */
 .reels{
   --reel-w: min(300px, 76vw);
+  --reels-vw: 100%;   /* largura da janela do carrossel */
   position:relative;
   margin-bottom:24px;
 }
@@ -348,6 +349,7 @@ a{ color:var(--argila-esc); }
   display:flex; gap:16px;
   padding-block:14px 44px;   /* espaço para a sombra não ser cortada pelo overflow */
   margin-block:-10px -26px;
+  max-width:var(--reels-vw); margin-inline:auto;
   padding-inline:max(0px, calc((100% - var(--reel-w)) / 2));
   overflow-x:auto;
   scroll-snap-type:x mandatory;
@@ -469,8 +471,8 @@ a{ color:var(--argila-esc); }
 }
 .reels-nav:hover{ background:var(--salvia-clara); }
 .reels-nav svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-.reels-prev{ left:calc(50% - var(--reel-w) / 2 - 56px); }
-.reels-next{ right:calc(50% - var(--reel-w) / 2 - 56px); }
+.reels-prev{ left:calc(50% - var(--reels-vw) / 2 - 56px); }
+.reels-next{ right:calc(50% - var(--reels-vw) / 2 - 56px); }
 .reels-next svg{ transform:rotate(180deg); }
 .reels-nav[disabled]{ opacity:.3; cursor:default; }
 
@@ -608,7 +610,7 @@ a{ color:var(--argila-esc); }
   .cards{ grid-template-columns:repeat(3,1fr); gap:20px; }
   .cards-3{ grid-template-columns:repeat(3,1fr); }
   .reels.has-many .reels-nav{ display:grid; }
-  .reels{ --reel-w:320px; }
+  .reels{ --reel-w:320px; --reels-vw:560px; }
   .toc{ grid-template-columns:repeat(2,1fr); }
   .book-mock{ width:340px; }
   .wave{ height:44px; margin-top:60px; }
