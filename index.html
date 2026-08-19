@@ -300,10 +300,14 @@
 
     <!--
       CARROSSEL DE DEPOIMENTOS EM VÍDEO
-      Para acrescentar outro vídeo: copie um bloco <li class="reel"> inteiro,
-      troque o arquivo no <source> e o nome no rodapé do card.
+
+      Existe UM ÚNICO <div class="reels"> e cada vídeo é um <li class="reel">
+      dentro dele. Para acrescentar um vídeo, copie só o <li class="reel">
+      (nunca o <div class="reels">, senão viram carrosséis separados),
+      troque o arquivo no <source> e o nome no .reel-who.
+
       As setas e os pontinhos aparecem sozinhos a partir do 2º vídeo.
-      Dica: se quiser uma capa fixa, adicione poster="vid/capa-01.jpg" no <video>.
+      Dica: para uma capa fixa, adicione poster="vid/capa-01.jpg" no <video>.
     -->
     <div class="reels js-reels">
       <button class="reels-nav reels-prev js-reels-prev" type="button" aria-label="Depoimento anterior">
@@ -327,6 +331,62 @@
               <svg class="ico-off" aria-hidden="true"><use href="#i-sound-off"/></svg>
             </button>
 
+            <span class="reel-hint" aria-hidden="true">Toque para ativar o som</span>
+
+            <div class="reel-foot">
+              <p class="reel-who"><strong>[NOME — SUBSTITUIR]</strong><span>[cidade / contexto]</span></p>
+            </div>
+
+            <div class="reel-progress js-reel-progress"><span class="reel-bar js-reel-bar"></span></div>
+          </div>
+        </li>
+
+        <li class="reel">
+          <div class="reel-frame">
+            <video class="js-reel-video" playsinline muted loop preload="metadata">
+              <!-- TROCAR: ainda aponta para o vídeo do slide 1. Solte o arquivo em vid/ e ajuste o caminho. -->
+              <source src="vid/depoimento-01.mp4#t=0.1" type="video/mp4">
+              Seu navegador não consegue exibir este vídeo.
+            </video>
+
+            <button type="button" class="reel-surface js-reel-toggle" aria-label="Reproduzir depoimento em vídeo">
+              <span class="reel-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+            </button>
+
+            <button type="button" class="reel-sound js-reel-sound" aria-pressed="false" aria-label="Ativar som">
+              <svg class="ico-on" aria-hidden="true"><use href="#i-sound-on"/></svg>
+              <svg class="ico-off" aria-hidden="true"><use href="#i-sound-off"/></svg>
+            </button>
+
+            <span class="reel-hint" aria-hidden="true">Toque para ativar o som</span>
+
+            <div class="reel-foot">
+              <p class="reel-who"><strong>[NOME — SUBSTITUIR]</strong><span>[cidade / contexto]</span></p>
+            </div>
+
+            <div class="reel-progress js-reel-progress"><span class="reel-bar js-reel-bar"></span></div>
+          </div>
+        </li>
+
+        <li class="reel">
+          <div class="reel-frame">
+            <video class="js-reel-video" playsinline muted loop preload="metadata">
+              <!-- TROCAR: ainda aponta para o vídeo do slide 1. Solte o arquivo em vid/ e ajuste o caminho. -->
+              <source src="vid/depoimento-01.mp4#t=0.1" type="video/mp4">
+              Seu navegador não consegue exibir este vídeo.
+            </video>
+
+            <button type="button" class="reel-surface js-reel-toggle" aria-label="Reproduzir depoimento em vídeo">
+              <span class="reel-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+            </button>
+
+            <button type="button" class="reel-sound js-reel-sound" aria-pressed="false" aria-label="Ativar som">
+              <svg class="ico-on" aria-hidden="true"><use href="#i-sound-on"/></svg>
+              <svg class="ico-off" aria-hidden="true"><use href="#i-sound-off"/></svg>
+            </button>
+
+            <span class="reel-hint" aria-hidden="true">Toque para ativar o som</span>
+
             <div class="reel-foot">
               <p class="reel-who"><strong>[NOME — SUBSTITUIR]</strong><span>[cidade / contexto]</span></p>
             </div>
@@ -342,25 +402,6 @@
 
       <ol class="reels-dots js-reels-dots" aria-label="Escolher depoimento"></ol>
     </div>
-
-    <!-- ATENÇÃO: substituir pelos depoimentos reais. Não publicar com o texto placeholder. -->
-    <ul class="cards cards-3 depo-texto">
-      <li class="card testimonial">
-        <p class="stars" aria-label="Avaliação: 5 de 5 estrelas"><span aria-hidden="true">★★★★★</span></p>
-        <blockquote>[DEPOIMENTO — SUBSTITUIR] Espaço para o comentário real de quem leu o guia.</blockquote>
-        <p class="who"><strong>[NOME — SUBSTITUIR]</strong><span>[cidade / contexto]</span></p>
-      </li>
-      <li class="card testimonial">
-        <p class="stars" aria-label="Avaliação: 5 de 5 estrelas"><span aria-hidden="true">★★★★★</span></p>
-        <blockquote>[DEPOIMENTO — SUBSTITUIR] Espaço para o comentário real de quem leu o guia.</blockquote>
-        <p class="who"><strong>[NOME — SUBSTITUIR]</strong><span>[cidade / contexto]</span></p>
-      </li>
-      <li class="card testimonial">
-        <p class="stars" aria-label="Avaliação: 5 de 5 estrelas"><span aria-hidden="true">★★★★★</span></p>
-        <blockquote>[DEPOIMENTO — SUBSTITUIR] Espaço para o comentário real de quem leu o guia.</blockquote>
-        <p class="who"><strong>[NOME — SUBSTITUIR]</strong><span>[cidade / contexto]</span></p>
-      </li>
-    </ul>
   </div>
 </section>
 
